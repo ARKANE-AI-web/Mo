@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0A0A0C" />
+<title>مُستحقي — وثيقة المشروع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0A0A0C;
+    --surface: #15151B;
+    --surface-2: #1E1E26;
+    --border: #2A2A33;
+    --text: #F5F5F0;
+    --text-2: #C8C8D0;
+    --text-3: #8A8A95;
+    --amber: #F59E0B;
+    --amber-bright: #FCD34D;
+    --mint: #4ADE80;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    line-height: 1.8;
+    font-weight: 400;
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-text-fill-color: var(--text);
+  }
+
+  .page { max-width: 760px; margin: 0 auto; padding: 56px 24px 96px; }
+
+  /* Header */
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 56px;
+  }
+  .masthead .brand {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    letter-spacing: 0.25em; font-weight: 600; color: var(--text);
+  }
+  .masthead .meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--text-3); letter-spacing: 0.15em;
+  }
+
+  /* Hero */
+  .hero { margin-bottom: 80px; }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--amber); margin-bottom: 24px;
+    letter-spacing: 0.2em; font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(64px, 14vw, 104px); font-weight: 700;
+    line-height: 1; letter-spacing: -0.03em; color: var(--text);
+    margin-bottom: 16px;
+  }
+  .hero .en-name {
+    font-family: 'JetBrains Mono', monospace; font-size: 18px;
+    color: var(--amber); font-weight: 500; margin-bottom: 32px;
+    letter-spacing: 0.05em;
+  }
+  .hero .tagline {
+    font-size: 20px; line-height: 1.6; color: var(--text-2);
+    max-width: 600px; font-weight: 400;
+  }
+  .hero .tagline strong {
+    color: var(--bg); font-weight: 700;
+    background: var(--amber-bright); padding: 2px 8px; border-radius: 3px;
+  }
+
+  section { margin-bottom: 80px; }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--amber); letter-spacing: 0.25em;
+    margin-bottom: 16px; font-weight: 600;
+  }
+  h2 {
+    font-size: clamp(28px, 6vw, 40px); font-weight: 700;
+    line-height: 1.2; color: var(--text); margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 19px; font-weight: 600;
+    color: var(--text); margin: 32px 0 14px;
+  }
+  p { margin-bottom: 16px; color: var(--text-2); font-size: 16px; }
+  p strong { color: var(--text); font-weight: 700; }
+
+  /* Pull quote */
+  .pull-quote {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 36px 28px; margin: 32px 0; border-radius: 8px;
+    border-right: 4px solid var(--amber);
+  }
+  .pull-quote .num {
+    font-size: 72px; font-weight: 700; color: var(--amber);
+    line-height: 1; margin-bottom: 12px; letter-spacing: -0.04em;
+  }
+  .pull-quote .text {
+    font-size: 19px; font-weight: 500; color: var(--text); line-height: 1.5;
+  }
+  .pull-quote .source {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--text-3); margin-top: 16px; letter-spacing: 0.05em;
+  }
+
+  /* Scenario */
+  .scenario {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 8px 24px; margin: 24px 0; border-radius: 8px;
+  }
+  .scenario .step {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 16px; padding: 18px 0;
+    border-bottom: 1px solid var(--border); align-items: start;
+  }
+  .scenario .step:last-child { border: none; }
+  .scenario .step .day {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: var(--amber); font-weight: 600; padding-top: 4px; letter-spacing: 0.05em;
+  }
+  .scenario .step .desc { color: var(--text-2); font-size: 15px; line-height: 1.6; }
+
+  /* Solution layers */
+  .layer {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 28px; margin-bottom: 16px; border-radius: 8px;
+    display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: start;
+  }
+  .layer .number {
+    font-size: 40px; color: var(--amber); line-height: 1;
+    font-weight: 700; letter-spacing: -0.04em;
+  }
+  .layer h3 { margin: 0 0 12px; font-size: 21px; }
+  .layer p { font-size: 15px; line-height: 1.7; }
+
+  .strategic-tag {
+    display: inline-block; background: var(--amber); color: var(--bg);
+    font-size: 10px; padding: 3px 10px; margin-left: 8px;
+    letter-spacing: 0.15em; font-family: 'JetBrains Mono', monospace;
+    font-weight: 700; border-radius: 3px; vertical-align: middle;
+  }
+
+  .example-box {
+    background: var(--surface-2); padding: 14px 18px;
+    border-radius: 6px; font-size: 14px; color: var(--text);
+    margin-top: 14px; border-right: 2px solid var(--mint);
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%; border-collapse: collapse; margin: 20px 0;
+    background: var(--surface); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .data-table th, .data-table td {
+    padding: 14px 18px; text-align: right;
+    border-bottom: 1px solid var(--border); font-size: 15px;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table th {
+    background: var(--surface-2); color: var(--text);
+    font-weight: 600; font-size: 13px; letter-spacing: 0.05em; border: none;
+  }
+  .data-table td { color: var(--text-2); }
+  .data-table .num-cell {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--amber); font-weight: 600; font-size: 14px;
+  }
+  .data-table tr.total td {
+    background: var(--surface-2); color: var(--text); font-weight: 700;
+  }
+  .data-table tr.total .num-cell { color: var(--amber-bright); font-size: 16px; }
+
+  /* Dunning */
+  .dunning .row {
+    display: grid; grid-template-columns: 70px 1fr;
+    gap: 14px; align-items: start; padding: 12px 0;
+  }
+  .dunning .row .day {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--text-3); font-weight: 600; padding-top: 12px; letter-spacing: 0.05em;
+  }
+  .dunning .row .msg {
+    background: var(--surface-2); padding: 12px 16px; border-radius: 6px;
+    color: var(--text); font-size: 14px; line-height: 1.6;
+    border-right: 2px solid var(--amber);
+  }
+
+  /* Moat */
+  .moat-grid { margin-top: 20px; }
+  .moat-item {
+    padding: 22px 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start;
+  }
+  .moat-item:last-child { border: none; }
+  .moat-item .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    color: var(--amber); font-weight: 700; padding-top: 4px; letter-spacing: 0.05em;
+  }
+  .moat-item h4 {
+    font-size: 18px; margin-bottom: 6px; color: var(--text); font-weight: 600;
+  }
+  .moat-item p { font-size: 15px; margin: 0; line-height: 1.7; }
+
+  /* Stats */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin: 28px 0;
+  }
+  .stat {
+    background: var(--surface); padding: 24px 20px;
+    border: 1px solid var(--border); border-radius: 8px; text-align: right;
+  }
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-3); letter-spacing: 0.15em;
+    margin-bottom: 12px; font-weight: 600;
+  }
+  .stat .value {
+    font-size: 32px; font-weight: 700; color: var(--text); line-height: 1;
+    letter-spacing: -0.02em; margin-bottom: 6px;
+  }
+  .stat .value .accent { color: var(--amber); }
+  .stat .unit { font-size: 13px; color: var(--text-3); }
+
+  /* Validation */
+  .validation {
+    background: var(--surface); border: 1px solid var(--amber);
+    padding: 28px; margin: 28px 0; border-radius: 8px;
+  }
+  .validation h3 { margin-top: 0; color: var(--amber-bright); }
+  .validation .question {
+    background: var(--surface-2); padding: 16px 18px; margin: 12px 0;
+    border-right: 3px solid var(--amber); font-size: 16px;
+    color: var(--text); font-weight: 500; border-radius: 4px; line-height: 1.6;
+  }
+  .validation .signal {
+    font-size: 13px; color: var(--mint);
+    font-weight: 600; margin-top: 6px; padding-right: 4px;
+  }
+  .validation .conclusion {
+    color: var(--text); font-weight: 600; font-size: 15px;
+    margin-top: 20px; padding: 14px 16px;
+    background: var(--surface-2); border-radius: 6px;
+    border-right: 3px solid var(--mint);
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 80px; padding: 48px 28px;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--amber);
+    text-align: center; border-radius: 12px;
+  }
+  .closing h2 { color: var(--text); font-size: 32px; margin-bottom: 20px; }
+  .closing p {
+    color: var(--text-2); font-size: 16px;
+    max-width: 480px; margin: 0 auto 12px; line-height: 1.7;
+  }
+  .closing .accent-line {
+    width: 48px; height: 2px; background: var(--amber); margin: 28px auto;
+  }
+  .closing .punch {
+    font-weight: 700; font-size: 22px;
+    color: var(--amber-bright); margin-top: 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 40px 0 0; margin-top: 56px;
+    border-top: 1px solid var(--border); font-size: 11px;
+    color: var(--text-3); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.2em;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .page { padding: 40px 18px 64px; }
+    .hero h1 { font-size: 64px; }
+    .layer { grid-template-columns: 1fr; gap: 8px; padding: 22px; }
+    .layer .number { font-size: 32px; }
+    .scenario { padding: 4px 18px; }
+    .scenario .step { grid-template-columns: 70px 1fr; gap: 10px; }
+    .moat-item { grid-template-columns: 32px 1fr; gap: 10px; }
+    .data-table th, .data-table td { padding: 12px 14px; font-size: 14px; }
+    .pull-quote { padding: 28px 22px; }
+    .pull-quote .num { font-size: 56px; }
+    .pull-quote .text { font-size: 17px; }
+    .closing { padding: 36px 22px; }
+    .closing h2 { font-size: 26px; }
+    .closing .punch { font-size: 18px; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero, section { animation: fadeUp 0.6s ease-out backwards; }
+  .hero { animation-delay: 0.05s; }
+  section:nth-of-type(1) { animation-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="brand">ARKANE / AI</div>
+    <div class="meta">CONFIDENTIAL · 2026</div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">SAAS · FINTECH B2B · SAUDI MARKET</div>
+    <h1>مُستحقي</h1>
+    <div class="en-name">Mostahaqi</div>
+    <p class="tagline">
+      محرك تحصيل ذكي + أول قاعدة بيانات ائتمانية تجارية للشركات السعودية. نختصر دورة التحصيل من <strong>5 شهور إلى شهرين</strong>، ونبني الخندق الأعمق في الفنتك السعودي.
+    </p>
+  </div>
+
+  <!-- 1. PROBLEM -->
+  <section>
+    <div class="section-num">01 — المشكلة</div>
+    <h2>السوق ينزف، والحل غير موجود</h2>
+
+    <p>
+      الشركات السعودية تستغرق <strong>أكثر من 5 شهور</strong> في المتوسط من إصدار الفاتورة إلى استلام الكاش. هذه أطول دورة رأس مال عامل في الشرق الأوسط بأكمله.
+    </p>
+
+    <div class="pull-quote">
+      <div class="num">٦٥٪</div>
+      <div class="text">
+        من المنشآت الصغيرة والمتوسطة في السعودية تتعثّر خلال أول 5 سنوات. السبب الأول والأكبر: تأخر التحصيل وضيق التدفق النقدي.
+      </div>
+      <div class="source">— تقرير منشآت 2023 + تقرير NymCard 2025</div>
+    </div>
+
+    <h3>السيناريو المتكرر</h3>
+    <div class="scenario">
+      <div class="step">
+        <div class="day">يوم 0</div>
+        <div class="desc">شركة "أ" ترسل فاتورة 200,000 ريال لشركة "ب" عبر PDF على الإيميل أو الواتساب.</div>
+      </div>
+      <div class="step">
+        <div class="day">يوم 14</div>
+        <div class="desc">لا تعرف إن وصلت، فُتحت، أو تم تسجيلها في النظام المحاسبي للمشتري.</div>
+      </div>
+      <div class="step">
+        <div class="day">يوم 30</div>
+        <div class="desc">تتصل: "أي جديد على الفاتورة؟" — الجواب: "إن شاء الله الأسبوع الجاي".</div>
+      </div>
+      <div class="step">
+        <div class="day">يوم 60</div>
+        <div class="desc">شركة "أ" أوقفت رواتب موظفيها، وتأخرت في دفع موردين، وفوّتت صفقات أكبر.</div>
+      </div>
+      <div class="step">
+        <div class="day">يوم 150</div>
+        <div class="desc">الفاتورة تُدفع. لكن الضرر التشغيلي وقع، وقد لا يُسترد.</div>
+      </div>
+    </div>
+
+    <h3>الأدوات الحالية فاشلة</h3>
+    <p><strong>Excel + واتساب:</strong> فوضى لا تتتبع، لا تذكّر، لا تقيس.</p>
+    <p><strong>HighRadius / Chaser (أمريكية):</strong> لا تفهم الثقافة السعودية، ولا تتكامل مع ZATCA.</p>
+    <p><strong>Kema (إماراتية):</strong> لا تتقن لهجة الأعمال السعودية، ولا تتكامل مع المنظومة المحلية.</p>
+  </section>
+
+  <!-- 2. SOLUTION -->
+  <section>
+    <div class="section-num">02 — الحل</div>
+    <h2>منصة من أربع طبقات تختصر الدورة إلى الثُّلث</h2>
+
+    <div class="layer">
+      <div class="number">01</div>
+      <div>
+        <h3>باعث الفاتورة الذكي</h3>
+        <p>إصدار فواتير بصيغة <strong>ZATCA Phase 2</strong>، إرسال متعدد القنوات (واتساب تجاري + إيميل + SMS)، وتتبع لحظي للوصول والفتح والتأكيد. لوحة تحكم تعرض حالة كل فاتورة فورياً.</p>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="number">02</div>
+      <div>
+        <h3>محرك التحصيل العربي السعودي</h3>
+        <p>رسائل تحصيل ذكية مولّدة بالذكاء الاصطناعي ومضبوطة على ثقافة الأعمال السعودية: حفظ ماء الوجه، التدرج، توقيت الصراحة. ترسل عبر القنوات الثلاث وتتوقف فوراً عند رد العميل.</p>
+
+        <div class="dunning" style="margin-top: 16px;">
+          <div class="row">
+            <div class="day">يوم 30</div>
+            <div class="msg">"أبشر، نتشرف بمتابعة الدفعة عند تيسر الأمر."</div>
+          </div>
+          <div class="row">
+            <div class="day">يوم 45</div>
+            <div class="msg">"كم ودّي أتأكد إذا فيه أي ملاحظة على الفاتورة من ناحيتكم."</div>
+          </div>
+          <div class="row">
+            <div class="day">يوم 60</div>
+            <div class="msg">"أنا مضطر أرفع الموضوع للمحاسب الرئيسي عندنا."</div>
+          </div>
+          <div class="row">
+            <div class="day">يوم 90</div>
+            <div class="msg">"للأسف اضطررنا نحوّل الموضوع للقانوني."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="number">03</div>
+      <div>
+        <h3>التقييم الائتماني للشركات السعودية<span class="strategic-tag">الأصل الاستراتيجي</span></h3>
+        <p>كل عميل يساهم ببيانات الدفع، فنبني تدريجياً <strong>أول قاعدة بيانات ائتمانية تجارية B2B في السعودية</strong>. سمَة لا تغطي هذا (هي للأفراد فقط). البنوك لا تشاركه. الفجوة الكاملة لنا.</p>
+        <div class="example-box">
+          <strong>مثال:</strong> شركة فلان: متوسط الدفع 87 يوم، احتمالية الدفع خلال 30 يوم = 12٪.
+        </div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="number">04</div>
+      <div>
+        <h3>جسر التمويل</h3>
+        <p>الفواتير المعتمدة من المشتري تصبح مؤهلة للتمويل تلقائياً. ربط API مع <strong>لِندو، تمويل، فورس</strong>، وعمولة إحالة على كل عملية تمويل. خط دخل ثانوي بدون تكلفة استحواذ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MARKET -->
+  <section>
+    <div class="section-num">03 — السوق</div>
+    <h2>سوق ضخم وفرصة واضحة</h2>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="label">المنشآت SME</div>
+        <div class="value"><span class="accent">1.3M</span></div>
+        <div class="unit">منشأة في السعودية</div>
+      </div>
+      <div class="stat">
+        <div class="label">سوق التمويل بالفواتير</div>
+        <div class="value"><span class="accent">$37.85B</span></div>
+        <div class="unit">قيمة 2024</div>
+      </div>
+      <div class="stat">
+        <div class="label">التوقع 2033</div>
+        <div class="value"><span class="accent">$51.38B</span></div>
+        <div class="unit">نمو سنوي 3.5٪</div>
+      </div>
+    </div>
+
+    <h3>الشريحة الأولى — أول 100 عميل</h3>
+    <p>
+      مكاتب المحاماة، شركات الاستشارات، وكالات التسويق، موردي الأغذية للمطاعم، مقاولي الباطن، ووكالات السفر للشركات. <strong>كلهم متاحون عبر لينكدإن، ووصولهم منخفض التكلفة.</strong>
+    </p>
+  </section>
+
+  <!-- 4. ECONOMICS -->
+  <section>
+    <div class="section-num">04 — النموذج الاقتصادي</div>
+    <h2>اقتصاديات تخدمنا والعميل</h2>
+
+    <h3>باقات الاشتراك</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>الباقة</th>
+          <th>الحدود</th>
+          <th>السعر الشهري</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>الأساسية</td><td>حتى 50 فاتورة شهرياً</td><td class="num-cell">700 ريال</td></tr>
+        <tr><td>المتقدمة</td><td>200 فاتورة + تقييم ائتماني</td><td class="num-cell">2,500 ريال</td></tr>
+        <tr><td>المؤسسية</td><td>غير محدود + API + جسر تمويل</td><td class="num-cell">7,500 ريال</td></tr>
+      </tbody>
+    </table>
+
+    <h3>عائد الاستثمار للعميل</h3>
+    <p>
+      منشأة تصدر <strong>500,000 ريال فواتير شهرياً</strong> وتخفّض دورة تحصيلها (DSO) من 150 إلى 90 يوماً، تحرّر <strong>100,000 ريال كاش إضافي شهرياً</strong>. تكلفة الاشتراك 2,500 ريال. العائد: <strong>40 ضعف الاشتراك.</strong>
+    </p>
+
+    <h3>السقف المُحتمل</h3>
+    <p>
+      استحواذ 0.3٪ فقط من السوق = 4,000 عميل × 2,500 ريال شهرياً = <strong>120 مليون ريال إيرادات سنوية متكررة</strong>. خط الدخل الثانوي عبر التمويل يضاف فوقها.
+    </p>
+  </section>
+
+  <!-- 5. MOAT -->
+  <section>
+    <div class="section-num">05 — الميزة التنافسية</div>
+    <h2>خمسة خنادق لا تُكسر بسهولة</h2>
+
+    <div class="moat-grid">
+      <div class="moat-item">
+        <div class="num">i</div>
+        <div>
+          <h4>خندق البيانات</h4>
+          <p>بيانات السلوك الائتماني للشركات السعودية لا توجد عند أحد. بعد 1,000 عميل، نملك أكبر قاعدة بيانات ائتمانية تجارية في المملكة.</p>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="num">ii</div>
+        <div>
+          <h4>الخندق الثقافي</h4>
+          <p>نبرة التحصيل بالعربي السعودي — حفظ ماء الوجه، التدرج، توقيت الحزم — لا يمكن لأداة أجنبية إتقانها مهما توسعت.</p>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="num">iii</div>
+        <div>
+          <h4>أثر الشبكة</h4>
+          <p>كلما زاد العملاء، زادت دقة التقييم، فجذبت عملاء جدد. دورة ذاتية النمو.</p>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="num">iv</div>
+        <div>
+          <h4>التكامل المحلي</h4>
+          <p>ZATCA Phase 2، واتساب تجاري، البنوك السعودية، شركات التمويل المرخّصة من ساما — تكاملات عميقة لا تستثمر فيها الشركات الخارجية.</p>
+        </div>
+      </div>
+      <div class="moat-item">
+        <div class="num">v</div>
+        <div>
+          <h4>سرعة التنفيذ</h4>
+          <p>MVP قابل للبناء في 6-8 أسابيع: Next.js + Supabase + Claude API + WhatsApp Business API. نسبق المنافس قبل أن يلتفت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VALIDATION -->
+  <section>
+    <div class="section-num">06 — التحقق</div>
+    <h2>48 ساعة قبل أي سطر كود</h2>
+
+    <div class="validation">
+      <h3>10 مكالمات. سؤالان فقط.</h3>
+
+      <p style="margin-top:14px; color: var(--text-2); font-size: 14px;">السؤال الأول لصاحب العمل:</p>
+      <div class="question">"كم ريال عندك معلق الآن كذمم مدينة؟ وكم منها تجاوز 90 يوم؟"</div>
+      <div class="signal">↑ إشارة خضراء: إجابة برقم من 6 خانات بدون تفكير.</div>
+
+      <p style="margin-top:20px; color: var(--text-2); font-size: 14px;">السؤال الثاني:</p>
+      <div class="question">"لو فيه أداة تختصر الانتظار من 5 شهور لشهرين، كم تدفع شهرياً؟"</div>
+      <div class="signal">↑ إشارة خضراء حادة: إجابة 1,000+ ريال بدون تردد.</div>
+
+      <div class="conclusion">
+        إذا 6 من 10 جاوبوا إشارة خضراء على السؤالين → نبدأ البناء فوراً.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ROADMAP -->
+  <section>
+    <div class="section-num">07 — خارطة الطريق</div>
+    <h2>من الصفر إلى الإيرادات في 9 شهور</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>المرحلة</th>
+          <th>المدة</th>
+          <th>المخرجات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>التحقق</td><td class="num-cell">١ أسبوع</td><td>10 مكالمات + Landing Page + إعلان</td></tr>
+        <tr><td>MVP</td><td class="num-cell">٦-٨ أسابيع</td><td>الفواتير + التحصيل + لوحة التحكم</td></tr>
+        <tr><td>الإطلاق التجريبي</td><td class="num-cell">١ شهر</td><td>20 عميل بسعر مخفّض</td></tr>
+        <tr><td>الإطلاق الرسمي</td><td class="num-cell">٢ شهر</td><td>الوصول إلى 100 عميل مدفوع</td></tr>
+        <tr><td>التقييم الائتماني</td><td class="num-cell">٦ أشهر</td><td>إطلاق محرك التصنيف</td></tr>
+        <tr><td>جسر التمويل</td><td class="num-cell">٩ أشهر</td><td>شراكات لِندو، تمويل، فورس</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. INVESTMENT -->
+  <section>
+    <div class="section-num">08 — الاستثمار المطلوب</div>
+    <h2>المرحلة الأولى</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr><th>البند</th><th>التكلفة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>تطوير الـ MVP</td><td class="num-cell">٠ ريال (تطوير ذاتي)</td></tr>
+        <tr><td>الاستضافة والأدوات (سنة)</td><td class="num-cell">15,000 ريال</td></tr>
+        <tr><td>WhatsApp Business API</td><td class="num-cell">8,000 ريال</td></tr>
+        <tr><td>تسويق أوّلي</td><td class="num-cell">25,000 ريال</td></tr>
+        <tr><td>رخص ومتطلبات نظامية</td><td class="num-cell">10,000 ريال</td></tr>
+        <tr class="total"><td>الإجمالي</td><td class="num-cell">58,000 ريال</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ما نحتاج من الشريك</h3>
+    <p>
+      <strong>تنفيذ + مبيعات + علاقات.</strong> فيصل يقود المنتج والتقنية. الشريك يقود الوصول للعملاء، التفاوض، والعلاقات مع شركاء التمويل والشركات الكبرى.
+    </p>
+  </section>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <h2>الخلاصة</h2>
+    <p>السوق ينزف 5 شهور انتظار في كل دورة بيع. لا حل سعودي قائم. الأدوات الأجنبية لا تفهم السياق. الفجوة الكاملة متاحة.</p>
+    <div class="accent-line"></div>
+    <p class="punch">هذه ليست فكرة. هذه فرصة بنافذة زمنية.</p>
+  </div>
+
+  <footer>ARKANE / AI · CONFIDENTIAL · 2026</footer>
+
+</div>
+
+</body>
+</html>
